@@ -9,7 +9,7 @@ authors:
 pypi: https://pypi.org/project/keenable-haystack
 repo: https://github.com/keenableai/keenable-haystack
 report_issue: https://github.com/keenableai/keenable-haystack/issues
-type: Data Ingestion
+type: Search & Extraction
 logo: /logos/keenable.png
 version: Haystack 2.0
 toc: true
