@@ -36,10 +36,10 @@ schemagate is an MCP server, so this integration uses `mcp-haystack`'s `MCPTools
 ## Installation
 
 ```bash
-pip install mcp-haystack uv
+pip install mcp-haystack anthropic-haystack uv
 ```
 
-`uv` provides `uvx`, which runs the schemagate server in its own environment. Add the driver for your database to the `--from` argument below: `schemagate[mcp,postgres]`, `mysql`, `mssql` or `oracle` (SQLite needs none).
+`anthropic-haystack` is only needed for the Agent example below. `uv` provides `uvx`, which runs the schemagate server in its own environment. Add the driver for your database to the `--from` argument below: `schemagate[mcp,postgres]`, `mysql`, `mssql` or `oracle` (SQLite needs none).
 
 ## Usage
 
@@ -74,7 +74,10 @@ print(run_query.invoke(sql=(
 toolset.close()
 ```
 
-`select_schema` and `run_query` also take `principal` and `roles`. Pass them to scope what the agent sees to one user: in the demo, the `hr_compensation` table is visible only to the `payroll` role.
+`select_schema` and `run_query` also take `principal` and `roles`, for example to narrow the schema to what a `payroll` user works with. These are client-supplied assertions, not authentication, and in an Agent they are ordinary tool arguments the model can fill in, so don't rely on them to keep users apart. For a multi-user application, bind identity outside the model:
+
+- run schemagate over HTTP as an OAuth resource server (set `SCHEMAGATE_MCP_OAUTH_ISSUER` and `SCHEMAGATE_MCP_OAUTH_AUDIENCE`), so `principal` and `roles` are taken from the verified token and never from the client or the model; or
+- connect each user's server with a database user whose own GRANTs allow only what that user may read, so the database enforces the limit.
 
 ## Examples
 
