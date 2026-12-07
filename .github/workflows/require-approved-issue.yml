@@ -18,6 +18,12 @@ jobs:
           script: |
             const pr = context.payload.pull_request;
 
+            // Exemption: organization members and owners need no approved issue.
+            if (["MEMBER", "OWNER"].includes(pr.author_association)) {
+              console.log(`Author is an organization ${pr.author_association.toLowerCase()}: approved issue not required.`);
+              return;
+            }
+
             // Exemption: integrations living in haystack-core-integrations need no approved issue.
             // Every changed file must be an integrations/ page (or asset), at least one must be an
             // .md page, and each page's `repo:` must point to an existing directory in the core repo.
