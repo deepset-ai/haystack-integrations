@@ -16,7 +16,51 @@ jobs:
       - uses: actions/github-script@v7
         with:
           script: |
-            const body = context.payload.pull_request.body || "";
+            const pr = context.payload.pull_request;
+
+            // Exemption: integrations living in haystack-core-integrations need no approved issue.
+            // Every changed file must be an integrations/ page (or asset), at least one must be an
+            // .md page, and each page's `repo:` must point to an existing directory in the core repo.
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: pr.number,
+              per_page: 100,
+            });
+            const pages = files.filter((f) => /^integrations\/[^/]+\.md$/.test(f.filename));
+            const onlyIntegrationFiles = files.every((f) => f.filename.startsWith("integrations/") || f.filename.startsWith("logos/") || f.filename.startsWith("images/"));
+
+            if (pages.length > 0 && onlyIntegrationFiles) {
+              let allCore = true;
+              for (const page of pages) {
+                if (page.status === "removed") { allCore = false; break; }
+                const { data } = await github.rest.repos.getContent({
+                  owner: pr.head.repo.owner.login,
+                  repo: pr.head.repo.name,
+                  path: page.filename,
+                  ref: pr.head.sha,
+                });
+                const text = Buffer.from(data.content, "base64").toString("utf8");
+                const m = text.match(/^repo:\s*https:\/\/github\.com\/deepset-ai\/haystack-core-integrations\/tree\/main\/(integrations\/[\w.-]+)\/?\s*$/m);
+                if (!m) { allCore = false; break; }
+                try {
+                  await github.rest.repos.getContent({
+                    owner: "deepset-ai",
+                    repo: "haystack-core-integrations",
+                    path: m[1],
+                  });
+                } catch (e) {
+                  allCore = false;
+                  break;
+                }
+              }
+              if (allCore) {
+                console.log("Core integration page: approved issue not required.");
+                return;
+              }
+            }
+
+            const body = pr.body || "";
             const match = body.match(/\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s+#(\d+)/i);
 
             if (!match) {
