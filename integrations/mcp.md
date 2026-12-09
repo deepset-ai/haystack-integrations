@@ -48,6 +48,27 @@ tool = MCPTool(name="my_tool", server_info=server_info)
 result = tool.invoke(param1="value1", param2="value2")
 ```
 
+### Authentication
+
+`StreamableHttpServerInfo` and `SSEServerInfo` can authenticate to the server with a static `token`, custom `headers`, or OAuth 2.0 with the Client Credentials grant:
+
+```python
+from haystack.utils import Secret
+from haystack_integrations.tools.mcp import MCPToolset, OAuthConfig, StreamableHttpServerInfo
+
+server_info = StreamableHttpServerInfo(
+    url="https://my-mcp-server.com/mcp",
+    oauth_config=OAuthConfig(
+        client_id="my-client-id",
+        client_secret=Secret.from_env_var("MCP_CLIENT_SECRET"),
+        issuer="https://auth.example.com",
+    ),
+)
+toolset = MCPToolset(server_info=server_info)
+```
+
+The toolset finds the authorization server through the MCP server, requests an access token, and gets a new one when the current one is rejected. The client credentials are only sent to the authorization server named by `issuer`. OAuth requires `mcp-haystack>=3.0.0`. For more details, see the [MCPToolset docs](https://docs.haystack.deepset.ai/docs/mcptoolset#authenticating-to-the-server).
+
 ## Examples
 
 Check out the examples directory to see practical demonstrations of how to integrate the MCPTool into Haystack's tooling architecture. These examples will help you get started quickly with your own agentic applications.
@@ -159,6 +180,31 @@ In a nutshell, this example creates a pipeline that:
 4. Sends the tool's response back to the LLM to generate a final answer
 
 This demonstrates how MCPTool can be seamlessly integrated into Haystack's agentic architecture, allowing LLMs to use external tools via the Model Context Protocol.
+
+### Example 4: MCP Server Protected with OAuth
+
+This example connects to an MCP server that only accepts OAuth access tokens.
+
+**Step 1: Run the MCP Server**
+
+Run the [server](https://github.com/deepset-ai/haystack-core-integrations/blob/main/integrations/mcp/examples/mcp_oauth_server.py). It starts an MCP server with `add` and `subtract` tools on http://127.0.0.1:8000/mcp, and a minimal authorization server on http://127.0.0.1:9000 that issues tokens with the Client Credentials grant:
+
+```bash
+python examples/mcp_oauth_server.py
+```
+
+The authorization server is for demonstration only. In practice, tokens come from your identity provider, such as Auth0, Keycloak, or Microsoft Entra ID.
+
+**Step 2: Connect with the MCP Client**
+
+In a separate terminal, run the [client](https://github.com/deepset-ai/haystack-core-integrations/blob/main/integrations/mcp/examples/mcp_oauth_client.py) with the client secret in an environment variable:
+
+```bash
+export MCP_CLIENT_SECRET=haystack-secret
+python examples/mcp_oauth_client.py
+```
+
+The client creates an `MCPToolset` with an `OAuthConfig`, gets an access token from the authorization server, lists the server's tools, and calls `add`. The serialized toolset only contains a reference to the environment variable, never the secret or the token.
 
 ## License
 
