@@ -120,13 +120,12 @@ This demonstrates how MCPTool can work with local programs without running a sep
 
 ### Example 3: MCPTool in a Haystack Pipeline
 
-This [example](https://github.com/deepset-ai/haystack-core-integrations/blob/main/integrations/mcp/examples/time_pipeline.py) showcases how to integrate MCPTool into a Haystack pipeline along with an LLM:
+This [example](https://github.com/deepset-ai/haystack-core-integrations/blob/main/integrations/mcp/examples/time_pipeline.py) showcases how to use MCPTool with an `Agent` in a Haystack pipeline:
 
 ```python
 from haystack import Pipeline
-from haystack.components.converters import OutputAdapter
+from haystack.components.agents import Agent
 from haystack.components.generators.chat import OpenAIChatGenerator
-from haystack.components.tools import ToolInvoker
 from haystack.dataclasses import ChatMessage
 
 from haystack_integrations.tools.mcp import MCPTool, StdioServerInfo
@@ -136,28 +135,14 @@ time_tool = MCPTool(
     server_info=StdioServerInfo(command="uvx", args=["mcp-server-time", "--local-timezone=Europe/Berlin"]),
 )
 pipeline = Pipeline()
-pipeline.add_component("llm", OpenAIChatGenerator(tools=[time_tool]))
-pipeline.add_component("tool_invoker", ToolInvoker(tools=[time_tool]))
-pipeline.add_component(
-    "adapter",
-    OutputAdapter(
-        template="{{ initial_msg + initial_tool_messages + tool_messages }}",
-        output_type=list[ChatMessage],
-        unsafe=True,
-    ),
-)
-pipeline.add_component("response_llm", OpenAIChatGenerator())
-pipeline.connect("llm.replies", "tool_invoker.messages")
-pipeline.connect("llm.replies", "adapter.initial_tool_messages")
-pipeline.connect("tool_invoker.tool_messages", "adapter.tool_messages")
-pipeline.connect("adapter.output", "response_llm.messages")
+pipeline.add_component("agent", Agent(chat_generator=OpenAIChatGenerator(model="gpt-4o-mini"), tools=[time_tool]))
 
 user_input = "What is the time in New York? Be brief."  # can be any city
 user_input_msg = ChatMessage.from_user(text=user_input)
 
-result = pipeline.run({"llm": {"messages": [user_input_msg]}, "adapter": {"initial_msg": [user_input_msg]}})
+result = pipeline.run({"agent": {"messages": [user_input_msg]}})
 
-print(result["response_llm"]["replies"][0].text)
+print(result["agent"]["messages"][-1].text)
 ```
 
 When you run:
@@ -172,10 +157,10 @@ The output will be something similar to:
 The current time in New York is 1:57 PM.
 ```
 
-In a nutshell, this example creates a pipeline that:
+In a nutshell, this example creates a pipeline with an `Agent` that:
 
 1. Takes a user query about the current time in a city
-2. Uses a default OpenAI LLM to interpret the query and decide which tool to use
+2. Uses an OpenAI LLM to interpret the query and decide which tool to use
 3. Invokes the MCP time tool with the appropriate parameters (using uvx behind the scenes)
 4. Sends the tool's response back to the LLM to generate a final answer
 
