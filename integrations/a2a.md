@@ -3,6 +3,9 @@ layout: integration
 name: A2A
 description: Call remote agents over the A2A (Agent2Agent) protocol as tools of a Haystack Agent
 authors:
+    - name: mykytanetipa
+      socials:
+        github: mykytanetipa
     - name: deepset
       socials:
         github: deepset-ai
