@@ -10,6 +10,7 @@ pypi: https://pypi.org/project/webrouter-haystack/
 repo: https://github.com/deepset-ai/haystack-core-integrations/tree/main/integrations/webrouter
 type: Search & Extraction
 report_issue: https://github.com/deepset-ai/haystack-core-integrations/issues
+logo: /logos/webrouter.svg
 version: Haystack 3.0
 toc: true
 ---
