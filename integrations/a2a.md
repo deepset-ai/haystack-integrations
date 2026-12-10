@@ -123,8 +123,9 @@ agent = Agent(chat_generator=OpenAIChatGenerator(), tools=remote, state_schema=r
 question = "What is the baggage allowance on a flight to Rome, and which hotel do you suggest there?"
 result = agent.run(messages=[ChatMessage.from_user(question)])
 print(result["last_message"].text)
-# >> Every ticket includes one 23 kg checked bag and one cabin bag. In Rome, I suggest Hotel Roma in the city
-# >> centre, at EUR 120 per night.
+# >> Flights to Rome include **one 23 kg checked bag** and **one cabin bag** per ticket.
+# >>
+# >> For lodging, I suggest **Hotel Roma** in the city centre at **EUR 120 per night**.
 ```
 
 For a single remote agent, pass `tools=[flights]` and `state_schema=flights.state_schema()` with an `A2ATool`.
@@ -135,9 +136,9 @@ When a remote agent needs more input, its task pauses, and the LLM gets the ques
 the `task_id` to answer it:
 
 ```text
-For the request 'Book a flight to Rome for Alice': window or aisle seat?
+For the request 'Book a flight for Alice from Berlin to Rome on December 3.': window or aisle seat?
 
-(flights is waiting for this answer. To answer, call flights again with task_id "4ebe1d52-d727-4aa0-b814-e10759b7620f".)
+(flights is waiting for this answer. To answer, call flights again with task_id "b6c3e8da-6b3c-4fc7-9b0f-0e4fb0214f6b".)
 ```
 
 The tool keeps the waiting tasks in the Agent's State under `a2a_<tool name>`, and the Agent returns that key in its
@@ -154,16 +155,18 @@ from haystack_integrations.tools.a2a import A2ATool
 flights = A2ATool(name="flights", url="http://127.0.0.1:9999/flights")
 agent = Agent(chat_generator=OpenAIChatGenerator(), tools=[flights], state_schema=flights.state_schema())
 
-result = agent.run(messages=[ChatMessage.from_user("Book a flight to Rome for Alice.")])
+result = agent.run(messages=[ChatMessage.from_user("Book a flight from Berlin to Rome on December 3 for Alice.")])
 print(result["last_message"].text)
-# >> Would Alice like a window or an aisle seat?
+# >> Would Alice prefer a window or aisle seat?
 
 result = agent.run(
     messages=[*result["messages"], ChatMessage.from_user("Aisle")],
     a2a_flights=result["a2a_flights"],
 )
 print(result["last_message"].text)
-# >> Alice's flight to Rome is booked with an aisle seat. The confirmation number is FL-4EBE.
+# >> Booked Alice’s flight from Berlin to Rome on December 3 with an aisle seat.
+# >>
+# >> Confirmation: **FL-B6C3**
 ```
 
 A call without `task_id` starts a new request, so the LLM can start something new while a question waits. The Agent
@@ -193,13 +196,19 @@ def ask_user(request: A2AInputRequest, hook_context: dict[str, Any]) -> str | No
 
 # Requires the OPENAI_API_KEY environment variable
 hotels = A2ATool(name="hotels", url="http://127.0.0.1:9999/hotels", input_handler=ask_user)
-agent = Agent(chat_generator=OpenAIChatGenerator(), tools=[hotels], state_schema=hotels.state_schema())
+agent = Agent(
+    chat_generator=OpenAIChatGenerator(),
+    tools=[hotels],
+    # The example agents follow fixed rules, so the LLM must not rephrase the request
+    system_prompt="Pass the user's request to the hotels tool as it is.",
+    state_schema=hotels.state_schema(),
+)
 
 result = agent.run(messages=[ChatMessage.from_user("Book Hotel Roma for two nights.")], hook_context={"user": "Alice"})
 # >> Alice, the hotels agent asks: Hotel Roma, 2 nights. Approve the charge of EUR 240? (yes/no)
 # >> Your answer (leave empty to cancel): yes
 print(result["last_message"].text)
-# >> Hotel Roma is booked for two nights. The confirmation number is HT-51F5.
+# >> Hotel Roma is booked for 2 nights. Confirmation: HT-8391.
 ```
 
 When the remote agent asks for structured input with a JSON Schema, `request.schema` holds the schema and the handler
