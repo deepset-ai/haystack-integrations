@@ -13,6 +13,7 @@ report_issue: https://github.com/deepset-ai/haystack-core-integrations/issues
 logo: /logos/webrouter.svg
 version: Haystack 3.0
 toc: true
+enterprise: true
 ---
 
 ### Table of Contents
