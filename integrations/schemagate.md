@@ -39,7 +39,7 @@ schemagate is an MCP server, so this integration uses `mcp-haystack`'s `MCPTools
 pip install mcp-haystack anthropic-haystack uv
 ```
 
-`anthropic-haystack` is only needed for the Agent example below. `uv` provides `uvx`, which runs the schemagate server in its own environment. `schemagate-mcp` installs the server with its database drivers (PostgreSQL, MySQL, SQL Server, Oracle, Snowflake, BigQuery, Databricks and DuckDB, wherever the platform has wheels for them; SQLite needs none) and schemagate's compiled table-selection add-on, and always runs the latest release.
+`anthropic-haystack` is only needed for the Agent example below. `uv` provides `uvx`, which runs the schemagate server in its own environment. `schemagate[mcp,select]` is the server with schemagate's compiled table-selection add-on, and always runs the latest release. Add the driver for your database to the `--from` argument: `schemagate[mcp,select,postgres]`, `mysql`, `mssql` or `oracle` (SQLite needs none). For Snowflake, BigQuery, Databricks or DuckDB, use `args=["schemagate-mcp"]` instead, which brings every driver (a larger first download).
 
 ## Usage
 
@@ -50,7 +50,7 @@ from haystack_integrations.tools.mcp import MCPToolset, StdioServerInfo
 
 server_info = StdioServerInfo(
     command="uvx",
-    args=["schemagate-mcp"],
+    args=["--from", "schemagate[mcp,select]", "schemagate-mcp"],
     env={"SCHEMAGATE_DATABASE_URL": "demo"},
 )
 toolset = MCPToolset(
@@ -95,7 +95,7 @@ os.environ["ANTHROPIC_API_KEY"] = "YOUR_ANTHROPIC_API_KEY"
 toolset = MCPToolset(
     server_info=StdioServerInfo(
         command="uvx",
-        args=["schemagate-mcp"],
+        args=["--from", "schemagate[mcp,select]", "schemagate-mcp"],
         env={"SCHEMAGATE_DATABASE_URL": "demo"},
     ),
     tool_names=["select_schema", "run_query", "describe_object"],
@@ -119,4 +119,4 @@ print(result["last_message"].text)
 
 ## License
 
-schemagate is distributed under the terms of the [Apache-2.0](https://spdx.org/licenses/Apache-2.0.html) license. `mcp-haystack` is also Apache-2.0. The table-selection add-on that `schemagate-mcp` installs (`schemagate-select`) is proprietary: free for individuals; companies get a 30-day evaluation and then need a licence. Set `SCHEMAGATE_SELECT=off` in the server's `env` to run without it.
+schemagate is distributed under the terms of the [Apache-2.0](https://spdx.org/licenses/Apache-2.0.html) license. `mcp-haystack` is also Apache-2.0. The table-selection add-on that the `select` extra installs (`schemagate-select`) is proprietary: free for individuals; companies get a 30-day evaluation and then need a licence. Set `SCHEMAGATE_SELECT=off` in the server's `env` to run without it.
