@@ -56,7 +56,7 @@ This integration introduces the following:
 - `MirageWorkspace`: Holds a list of `MirageMount`s and lazily builds the live `mirage.Workspace` on
   first use. It serializes cleanly (resolving `Secret`s only at build time) and can also be run
   directly via `run()` / `run_async()`.
-- `MirageShellTool`: A Haystack `Tool` that exposes the workspace's `execute` surface to an `Agent`
+- `MirageShellTool`: A Haystack `Tool` that exposes the workspace's `shell` surface to an `Agent`
   through a single `command` parameter. Output is normalized to text and truncated before it reaches
   the model. It carries the security guards (`allowed_commands`, `denied_paths`) described below.
 
