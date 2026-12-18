@@ -25,7 +25,7 @@ mcp: true
 
 [rytify](https://rytify.com) is a knowledge base of verified facts for AI agents. Every fact comes with a source link, a verbatim quote, a date and a trust level (`confirmed`, `likely`, `disputed`). Companies are covered best (legal name, legal form, LEI and LEI status, headquarters, official website, parent company), with facts from official registers such as GLEIF and SEC EDGAR; countries, cities and official reference lists (currencies, software licenses) are also included.
 
-rytify is served as a remote MCP server at `https://rytify.com/mcp` (Streamable HTTP). It is free and needs no API key. This integration doesn't ship its own package: it uses `mcp-haystack`'s `MCPToolset` to connect a Haystack agent to the rytify server. When rytify has no verified data or a name is ambiguous, it says so (`not_found`, `ambiguous`) instead of guessing, so your agent can ask the user rather than invent an answer.
+rytify is served as a remote MCP server at `https://rytify.com/mcp` (Streamable HTTP). Asking rytify is free and needs no API key or account. This integration doesn't ship its own package: it uses `mcp-haystack`'s `MCPToolset` to connect a Haystack agent to the rytify server. When rytify has no verified data or a name is ambiguous, it says so (`not_found`, `ambiguous`) instead of guessing, so your agent can ask the user rather than invent an answer.
 
 Tools offered by the server:
 
@@ -44,11 +44,13 @@ Tools offered by the server:
 pip install haystack-ai mcp-haystack
 ```
 
+Tested on 18 December 2026 with `haystack-ai` 3.6.0 and `mcp-haystack` 3.1.0 (`mcp` 2.3.0, Python 3.12): a Haystack `Agent` with the `MCPToolset` below (same `tool_names` filter) called `get_profile` on the live server at `https://rytify.com/mcp` and answered from the result.
+
 ## Usage
 
 ### Use rytify tools in an Agent
 
-Load the read-only tools from the rytify MCP server with `MCPToolset` and give them to an `Agent`. This example uses `OpenAIChatGenerator` (set `OPENAI_API_KEY`); any chat generator with tool support works.
+Load the read-only tools from the rytify MCP server with `MCPToolset` and give them to an `Agent`. The `tool_names` filter keeps the agent on the three read tools and leaves out `submit_knowledge`. This example uses `OpenAIChatGenerator` (set `OPENAI_API_KEY`); any chat generator with tool support works.
 
 ```python
 from haystack.components.agents import Agent
@@ -96,4 +98,6 @@ More examples (LangChain, LlamaIndex, n8n, plain HTTP) are in the [rytify-exampl
 
 ### License
 
-The example code is MIT licensed. The data is provided under the [rytify terms of use](https://rytify.com/terms); each fact names its original source. rytify provides facts with sources only, no investment, medical or legal advice.
+The example code is MIT licensed.
+
+Asking rytify is free and needs no API key. Every fact in an answer has a `license` field: facts first published on rytify before 28 November 2026, and facts taken from sources that are themselves CC BY 4.0, are under [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/); other facts are free to use and cite individually with credit "rytify", also commercially and in AI answers, under the [rytify terms of use](https://rytify.com/terms). Copying the whole database (bulk extraction, mirroring or use as a training dataset) needs a licence. Each fact names its original source. rytify provides facts with sources only, no investment, medical or legal advice.
