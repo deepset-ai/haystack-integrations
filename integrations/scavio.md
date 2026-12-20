@@ -1,7 +1,7 @@
 ---
 layout: integration
 name: Scavio
-description: Search the web using Scavio, a unified search API for AI agents
+description: Give Haystack agents every Scavio endpoint (2,400+ on 337 platforms) and web search as Documents
 authors:
     - name: Scavio
       socials:
@@ -22,28 +22,25 @@ toc: true
 - [Usage](#usage)
   - [ScavioWebSearch](#scaviowebsearch)
   - [Parameters](#parameters)
-- [Beyond web search](#beyond-web-search)
+- [Every endpoint: ScavioToolset](#every-endpoint-scaviotoolset)
 - [License](#license)
 
 ## Overview
 
-[Scavio](https://scavio.dev) is a unified search API built for AI agents. One key reaches
-real-time data across Google, Amazon, Walmart, Target, eBay, Home Depot, YouTube, Reddit, TikTok,
-TikTok Shop, Instagram, X, Threads, Kuaishou, LinkedIn, Indeed, Glassdoor, Zillow, Redfin,
-Booking.com, Airbnb, Tripadvisor, Yelp, the Apple App Store, Google Play, SEC EDGAR, Companies
-House, G2, Capterra, Google Ads Transparency and the Meta Ad Library, plus an extract endpoint
-that turns any URL into HTML, Markdown or plain text. Everything comes back as structured JSON,
-with no scraping or proxies to run.
+[Scavio](https://scavio.dev) is a real-time data API built for AI agents. One key reaches 2,400+
+live endpoints on 337 platforms -- search engines, marketplaces, retailers, social networks,
+real-estate portals, job boards, app stores and ad libraries -- plus an extract endpoint that
+turns any URL into HTML, Markdown or plain text. Everything comes back as structured JSON, with
+no scraping or proxies to run.
 
-This integration is deliberately small. It ships **one** component:
+This integration ships two things:
 
+- `ScavioToolset`: a Haystack `Toolset` that gives an `Agent` every Scavio endpoint, either as
+  three tools that search, describe and call any endpoint, or as one tool per endpoint of the
+  platforms you name. See [Every endpoint](#every-endpoint-scaviotoolset).
 - `ScavioWebSearch`: searches the web using Scavio's Google web search endpoint and returns
-  results as Haystack `Document` objects along with source URLs.
-
-That makes it a drop-in peer of Haystack's other web-search components, so it slots into an
-existing pipeline without rewiring. The rest of Scavio's coverage is reachable from Haystack as
-well, but through the MCP server or the Python SDK rather than as one component per endpoint --
-see [Beyond web search](#beyond-web-search).
+  results as Haystack `Document` objects along with source URLs, a drop-in peer of Haystack's
+  other web-search components.
 
 You need a Scavio API key to use this integration. You can get one at
 [dashboard.scavio.dev](https://dashboard.scavio.dev/sign-up).
@@ -141,15 +138,36 @@ accepted and translated for you, so existing pipelines keep working:
 Two more, `search_type` and `light_request`, belonged to a retired version of the endpoint. They
 are accepted but ignored -- passing them has no effect on the request. Drop them.
 
-## Beyond web search
+## Every endpoint: ScavioToolset
 
-`scavio-haystack` wraps a single endpoint on purpose. To reach the rest of Scavio's coverage from
-a Haystack agent, use either:
+`ScavioToolset()` gives an `Agent` three tools that reach every Scavio endpoint:
+`search_tools` finds the endpoint for a job, `get_tool_details` reads its inputs and credit
+cost, and `call_tool` runs it. `ScavioToolset(platforms=[...])` instead registers every endpoint
+of the named platforms as its own tool (`scavio_costco_gas`, ...).
 
-- the **MCP server** at [mcp.scavio.dev](https://mcp.scavio.dev), which exposes the full endpoint
-  set as tools to any MCP-capable agent; or
-- the **Python SDK** (`pip install scavio`), called from a custom Haystack component or a
-  `@tool`-decorated function.
+```python
+from haystack.components.agents import Agent
+from haystack.components.generators.chat import OpenAIChatGenerator
+from haystack.dataclasses import ChatMessage
+from haystack_integrations.components.websearch.scavio import ScavioToolset
+
+# The agent searches for the right endpoint, reads its inputs and calls it.
+agent = Agent(chat_generator=OpenAIChatGenerator(model="gpt-5-mini"), tools=ScavioToolset())
+result = agent.run(messages=[ChatMessage.from_user("What is Costco charging for regular gas near 98052?")])
+
+# Or every endpoint of a few platforms as its own tool.
+retail = Agent(
+    chat_generator=OpenAIChatGenerator(model="gpt-5-mini"),
+    tools=ScavioToolset(platforms=["costco", "walmart"]),
+)
+```
+
+`ScavioToolset` reads the tool list bundled with the `scavio` package and serializes by its
+parameters, so pipelines that hold it save and load cleanly; the API key is a `Secret` read from
+`SCAVIO_API_KEY` and is never written out. Searching and reading a tool's details are free;
+calling a tool bills that endpoint's credits, stated in its description. An input the API
+refuses comes back with the tool's schema and is not charged. Keep platform lists short: each
+tool's definition is sent to the model on every turn, which is what the three agent tools avoid.
 
 The endpoint reference lives at [scavio.dev/docs](https://scavio.dev/docs).
 
