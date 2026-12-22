@@ -26,12 +26,16 @@ enterprise: true
 
 ## Overview
 
-The [Hetzner Inference API](https://docs.hetzner.com/general/company-and-policy/experiments/inference/) serves open-weight LLMs from Hetzner's European data centers behind an OpenAI-compatible REST API. Once installed, you get access to the `HetznerChatGenerator`, which lets you call any of the models Hetzner serves.
+The [Hetzner Inference API](https://docs.hetzner.com/ai/inference-api/overview/) serves open-weight LLMs from Hetzner's European data centers behind an OpenAI-compatible REST API. Once installed, you get access to the `HetznerChatGenerator`, which lets you call any of the models Hetzner serves.
 
-Two models are available, both with a 262,144-token context window and both accepting images alongside text:
+These chat models are currently available:
 
-- `Qwen/Qwen3.6-35B-A3B-FP8` 
-- `Qwen3.8-27B`
+- `Qwen/Qwen4-35B-A3B` (default): 1,048,576-token context window, accepts images alongside text
+- `zai-org/GLM-5.3-Flash`: 1,048,576-token context window, accepts images alongside text
+- `zai-org/GLM-5.3`: 1,048,576-token context window
+- `Aleph-Alpha/Bienenelfe-1`: 262,144-token context window
+
+Hetzner changes this selection over time, and the API returns a `401` error for models it doesn't serve. See [Hetzner's model list](https://docs.hetzner.com/ai/inference-api/models/models-and-licences) for the current models.
 
 In order to follow along with this guide, you'll need a Hetzner API token for the Inference API. Add it as an environment variable, `HETZNER_API_KEY`.
 
@@ -51,7 +55,7 @@ Here's an example of using it as a standalone component:
 from haystack.dataclasses import ChatMessage
 from haystack_integrations.components.generators.hetzner import HetznerChatGenerator
 
-client = HetznerChatGenerator()  # defaults to "Qwen/Qwen3.6-35B-A3B-FP8"
+client = HetznerChatGenerator()  # defaults to "Qwen/Qwen4-35B-A3B"
 response = client.run(
     [ChatMessage.from_user("What are Agentic Pipelines? Be brief.")]
 )
@@ -68,15 +72,15 @@ def show(chunk):                              # simple streaming callback
     print(chunk.content, end="", flush=True)
 
 client = HetznerChatGenerator(
-    model="Qwen3.8-27B",
+    model="zai-org/GLM-5.3-Flash",
     streaming_callback=show,
-    generation_kwargs={"max_tokens": 100, "temperature": 0.7, "top_p": 0.9},
+    generation_kwargs={"max_tokens": 1000, "temperature": 0.7, "top_p": 0.9},
 )
 
 client.run([ChatMessage.from_user("Summarize RAG in two lines.")])
 ```
 
-The served models are multimodal, so you can pass images along with your prompt:
+The default model accepts images, so you can pass them along with your prompt:
 
 ```python
 from haystack.dataclasses import ChatMessage, ImageContent
