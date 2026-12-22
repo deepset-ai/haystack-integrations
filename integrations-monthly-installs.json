@@ -404,9 +404,8 @@
       "pypi": "mastodon-fetcher-haystack"
     },
     "mcp": {
-      "monthly_installs": null,
-      "pypi": "mcp-haystack",
-      "shared_package": true
+      "monthly_installs": 25600,
+      "pypi": "mcp-haystack"
     },
     "mem0": {
       "monthly_installs": 553,
@@ -478,9 +477,8 @@
       "pypi": "oauth-haystack"
     },
     "ollama": {
-      "monthly_installs": null,
-      "pypi": "ollama-haystack",
-      "shared_package": true
+      "monthly_installs": 14238,
+      "pypi": "ollama-haystack"
     },
     "opea": {
       "monthly_installs": 32,
@@ -788,9 +786,8 @@
       "pypi": "vespa-haystack"
     },
     "vllm": {
-      "monthly_installs": null,
-      "pypi": "vllm-haystack",
-      "shared_package": true
+      "monthly_installs": 5001,
+      "pypi": "vllm-haystack"
     },
     "voyage": {
       "monthly_installs": 2428,

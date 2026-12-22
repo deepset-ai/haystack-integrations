@@ -57,6 +57,17 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(doc["integrations"]["no-package"], {"pypi": None, "monthly_installs": None})
         self.assertIn("includes mirrors and CI", doc["source"])
 
+    def test_a_shared_package_counts_only_for_the_page_named_after_it(self):
+        pages = {"vllm": "vllm-haystack", "kolibri": "vllm-haystack", "mcp": "mcp-haystack", "tendem": "mcp-haystack"}
+        fetch = mock.Mock(side_effect=lambda p: {"vllm-haystack": 40, "mcp-haystack": 70}[p])
+        doc = umi.build(pages, {}, fetch, TODAY)
+        self.assertEqual(doc["integrations"]["vllm"], {"pypi": "vllm-haystack", "monthly_installs": 40})
+        self.assertEqual(doc["integrations"]["mcp"], {"pypi": "mcp-haystack", "monthly_installs": 70})
+        for borrower in ("kolibri", "tendem"):
+            self.assertTrue(doc["integrations"][borrower]["shared_package"])
+            self.assertIsNone(doc["integrations"][borrower]["monthly_installs"])
+        self.assertEqual(fetch.call_count, 2)
+
     def test_keeps_the_previous_number_when_pypistats_fails(self):
         previous = {"a2a": {"pypi": "a2a-haystack", "monthly_installs": 900}}
         doc = umi.build({"a2a": "a2a-haystack"}, previous, lambda _p: None, TODAY)

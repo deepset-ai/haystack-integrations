@@ -11,9 +11,11 @@ field and asks the pypistats API for its downloads over the last month. The
 numbers include mirrors and CI runs, so they are "monthly installs", not a
 count of users.
 
-A package that several pages share (such as `haystack-ai` or `mcp-haystack`,
-named by pages that have no package of their own) is flagged as shared and
-gets no number, so those pages don't show the shared package's installs.
+A package that several pages share belongs to the page named after it
+(`vllm` for `vllm-haystack`, `mcp` for `mcp-haystack`), which gets the number.
+The other pages name it because they have no package of their own, so they
+are flagged as sharing it and get no number. A shared package that no page is
+named after, such as `haystack-ai`, gives no page a number.
 Pages without a `pypi:` field get no number either, and sort last on the site.
 
 If pypistats can't be reached for a package, the value from the previous run
@@ -96,6 +98,12 @@ def fetch_last_month(package: str, attempts: int = 4) -> int | None:
     return None
 
 
+def owns(slug: str, package: str) -> bool:
+    """Report whether a page is the one a package is named after."""
+    name = normalize(slug)
+    return package in (name, f"{name}-haystack")
+
+
 def build(
     pages: dict[str, str | None],
     previous: dict[str, dict],
@@ -110,7 +118,7 @@ def build(
         entry: dict = {"pypi": package, "monthly_installs": None}
         if package is None:
             pass
-        elif uses[package] > 1:
+        elif uses[package] > 1 and not owns(slug, package):
             entry["shared_package"] = True
         else:
             if package not in counts:
