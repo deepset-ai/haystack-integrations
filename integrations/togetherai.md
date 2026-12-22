@@ -29,11 +29,11 @@ enterprise: true
 Once installed you will have access to [TogetherAIChatGenerator](https://docs.haystack.deepset.ai/docs/togetheraichatgenerator) that allows
 you to call any LLMs available on [TogetherAI](https://www.together.ai/), including:
 
-- OpenAI variants such as `oopenai/gpt-oss-120B`
-- deepseek-ai's `deepseek-ai/DeepSeek-R1`
-- Other open-source models (Llama 2, Mixtral, etc.)
+- Z.ai's `zai-org/GLM-5.3-Flash` (default)
+- DeepSeek's `deepseek-ai/DeepSeek-V4.1-Flash`
+- Other open models from Qwen, Moonshot, NVIDIA, and more
 
-For more information on models available via the TogetherAI API, see [the TogetherAI docs](https://www.together.ai/models).
+For all available models, see [the TogetherAI docs](https://docs.together.ai/docs/serverless/models). TogetherAI regularly removes older models. If a request fails with `404 - Model not found`, check the list of [removed models](https://docs.together.ai/docs/deprecations).
 
 In order to follow along with this guide, you'll need a TogetherAI API key. Add it as an environment variable, `TOGETHER_API_KEY`.
 
@@ -55,17 +55,14 @@ from haystack_integrations.components.generators.togetherai import TogetherAICha
 
 os.environ["TOGETHER_API_KEY"] = "YOUR_TOGETHER_API_KEY"
 
-client = TogetherAIChatGenerator() # defaults to "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+client = TogetherAIChatGenerator()
 response = client.run(
     [ChatMessage.from_user("What are Agentic Pipelines? Be brief.")]
 )
-print(response["replies"])
+print(response["replies"][0].text)
+```
 
-```
-```bash
-{'replies': [ChatMessage(_role=<ChatRole.ASSISTANT: 'assistant'>, _content=[TextContent(text='The capital of Vietnam is Hanoi.')], _name=None, _meta={'model': 'meta-llama/Llama-3.3-70B-Instruct-Turbo', 'index': 0, 'finish_reason': 'stop', 'usage': {'completion_tokens': 8, 'prompt_tokens': 13, 'total_tokens': 21, 'completion_tokens_details': CompletionTokensDetails(accepted_prediction_tokens=None, audio_tokens=None, reasoning_tokens=0, rejected_prediction_tokens=None), 'prompt_tokens_details': PromptTokensDetails(audio_tokens=None, cached_tokens=0)}})]}
-```
-`TogetherAIChatGenerator` also support streaming responses if you pass a streaming callback:
+`TogetherAIChatGenerator` also supports streaming responses if you pass a streaming callback:
 
 ```python
 import os
@@ -78,9 +75,9 @@ def show(chunk):                              # simple streaming callback
     print(chunk.content, end="", flush=True)
 
 client = TogetherAIChatGenerator(
-    model="deepseek-ai/DeepSeek-R1",
+    model="deepseek-ai/DeepSeek-V4.1-Flash",
     streaming_callback=show,
-    generation_kwargs={"max_tokens": 100, "temperature": 0.7, "top_p": 0.9},
+    generation_kwargs={"max_tokens": 1000, "temperature": 0.7, "top_p": 0.9},
 )
 
 response = client.run([ChatMessage.from_user("Summarize RAG in two lines.")])
