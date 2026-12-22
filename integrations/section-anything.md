@@ -1,7 +1,7 @@
 ---
 layout: integration
 name: Section Anything
-description: Split long PDFs into their real sections - one Document per section, with its heading path, pages and character span. The default mode runs locally and calls no model.
+description: Split long PDFs into their sections, one Document per section with its heading path and pages. The default mode runs locally and calls no model.
 authors:
     - name: Omniwot
       socials:
@@ -24,58 +24,49 @@ toc: true
 
 ## Overview
 
-[Section Anything](https://github.com/Omniwot/section-anything) is an open-source Python library, a personal
-project, that splits long PDFs into their real sections: every heading, its level, the pages it spans and the
-text under it. This integration provides `SectionAnythingConverter`, which turns each PDF into **one Haystack
-`Document` per section**, with the section's heading path, level, numbering, pages and character span in its
-metadata.
-
-The converter reads the PDF's text layer, so scanned PDFs need OCR first. Tables and figures are not structured:
-their text stays in the section's text. Benchmarks and limits are on the
-[project website](https://omniwot.github.io/section-anything/), and the free mode runs in the browser on the
-[demo Space](https://huggingface.co/spaces/Omniwot/section-anything).
+[Section Anything](https://github.com/Omniwot/section-anything) is a personal project: an open-source Python
+library that splits long PDFs into their sections, with each heading, its level, its pages and the text under it.
+This integration adds `SectionAnythingConverter`, which turns a PDF into one Haystack `Document` per section, with
+the heading path, level, numbering, pages and character span in the metadata. Benchmarks and known limits are on
+the [project website](https://omniwot.github.io/section-anything/), and you can try the free mode in the browser on
+the [demo Space](https://huggingface.co/spaces/Omniwot/section-anything).
 
 ## Modes and costs
 
 The default mode, `free`, needs no API key, account or plan. It takes the outline from the PDF's bookmarks or its
-printed table of contents, then finds headings with typography and numbering rules. It runs locally, sends nothing
-anywhere and costs nothing.
+printed table of contents, then finds the other headings with typography and numbering rules. It runs on your
+machine and sends nothing anywhere.
 
-The model modes add a language model that decides which lines are headings and at what level:
+The other modes add a language model that decides which lines are headings and at what level:
 
-- `quick`: the rules propose candidate heading lines, and a small model keeps the real ones and sets their levels.
-  Only those lines, each with a 70-character peek at the next line, are sent to the model.
-- `standard`: a model reads every line, with font hints, and marks where each section starts and ends. The
-  document's text is sent to the model.
-- `auto`: runs `free`, then `quick` only when free mode is unsure of its headings.
-- `local:<ollama model>`: the `quick` check, answered by a local [Ollama](https://ollama.com) model. No key, nothing
-  leaves the machine, no cost. Quality with local models has not been measured.
+- `quick`: a small model checks the heading lines the rules propose and sets their levels. It sees only those
+  lines, each with a 70-character peek at the next line.
+- `standard`: a model reads every line, with font hints, so the document's text is sent.
+- `auto`: `free` first, then `quick` when free mode is unsure of its headings.
+- `local:<ollama model>`: `quick` with a local [Ollama](https://ollama.com) model. No key and no cost; I have not
+  measured how well it does.
 
-`quick`, `standard` and `auto` need an API key from a model provider; Section Anything itself has no account,
-service or paid plan. The default model is OpenAI's `gpt-6-luna` (key in `OPENAI_API_KEY` or `SECTIONANY_API_KEY`).
-Claude models go to Anthropic's API (`pip install "section-anything[anthropic]"`, key in `ANTHROPIC_API_KEY`), and
-other OpenAI-compatible endpoints take a base URL, key, model and price. In the converter, pass the key as
-`api_key=Secret.from_env_var("...")`. Without a key, these modes raise an error before any model call.
+`quick`, `standard` and `auto` need your own API key from a model provider. Section Anything has no account or
+paid plan. The default model is OpenAI's `gpt-6-luna`; Claude models and other OpenAI-compatible endpoints also
+work (see the
+[library README](https://github.com/Omniwot/section-anything/tree/main/packages/section-anything#modes)). Without
+a key, these modes raise an error before any model call.
 
-You pay the provider for the tokens used, at its prices. Each document has a cost cap, $0.50 by default
-(`section_kwargs={"max_usd": ...}`). Before a model mode runs, its cost is estimated; a document over the cap is
-downgraded (`standard` to `quick` to `free`), or skipped with a warning when `over_budget` is `"fail"`. A model with
-no known price is refused before the PDF is read. The cap limits what the library sends; it is not a spending
-limit on your provider account. Each Document's `document_cost_usd` says what its whole document cost. For one
-measured example: `standard` with `gpt-6-luna` cost $0.16 per 1,000 pages on 98 READoc arXiv papers and 100 GitHub
-READMEs (development documents, October 2026). Costs depend on the documents and the model; the
-[library README](https://github.com/Omniwot/section-anything/tree/main/packages/section-anything#modes) has the
-details.
+You pay the provider for the tokens. Each document has a cost cap, $0.50 by default
+(`section_kwargs={"max_usd": ...}`), checked against an estimate before any call. A document over the cap drops to
+a cheaper mode, or is skipped with a warning if you set `over_budget="fail"`, and each Document's
+`document_cost_usd` records what its document cost. One measured example: `standard` with `gpt-6-luna` cost $0.16
+per 1,000 pages on 98 READoc arXiv papers and 100 GitHub READMEs (October 2026).
 
 ## When to use it
 
-Haystack's own `PyPDFToDocument` and `PDFMinerToDocument` return one Document per file, with pages separated by
-form feeds, and leave splitting to `DocumentSplitter` (by words, sentences, passages, pages and more). They are the
+Haystack's `PyPDFToDocument` and `PDFMinerToDocument` return one Document per file, with pages separated by form
+feeds, and leave splitting to `DocumentSplitter` (by words, sentences, passages, pages and more). They are the
 simpler choice when you need a PDF's text and size-based chunks or pages are the units you want. Use
 `SectionAnythingConverter` when the units should be the document's own sections, as in long PDFs with headings
-(papers, theses, manuals, long reports), and each Document should carry its heading path and pages. For scanned
-PDFs, or when tables and figures need structure, a layout or OCR converter such as the Docling integration fits
-better.
+(papers, theses, manuals, long reports), and each Document should say which heading and pages it came from. It
+reads the PDF's text layer and keeps tables and figures as plain text, so for scanned PDFs, or when tables and
+figures need structure, a layout or OCR converter such as the Docling integration is the better fit.
 
 ## Installation
 
@@ -85,28 +76,25 @@ pip install section-anything-haystack
 pip install "section-anything[anthropic]"
 ```
 
-Python 3.11 or newer; `haystack-ai` 2.20 or newer, 3.x included. CI tests 2.20.0, the lowest version allowed,
-and the newest release (see [What is tested](#what-is-tested)).
+It needs Python 3.11 or newer and `haystack-ai` 2.20 or newer, 3.x included.
 
 ## Usage
 
 ### Components
 
-This integration introduces one component, `SectionAnythingConverter`. It converts PDF file paths and
-`ByteStream` objects into one `Document` per section, from the section's heading to the next heading, reflowed
-into paragraphs with running headers and footers removed.
+This integration introduces one component, `SectionAnythingConverter`. It takes PDF file paths or `ByteStream`
+objects and returns one `Document` per section, from its heading to the next heading, reflowed into paragraphs
+with running headers and footers removed.
 
 Its main parameters:
 
-- `mode`: `"free"` (default), `"quick"`, `"standard"`, `"auto"` (free, then quick when free is unsure) or
-  `"local:<ollama model>"`.
-- `chunk`: `False` (default) for whole sections. `True`, or a dict of options such as `{"max_chars": 1500}`, splits
-  long sections on paragraph breaks, then sentence ends; each chunk's text then starts with its heading path.
+- `mode`: `"free"` (default) or one of the model modes above.
+- `chunk`: `False` (default) for whole sections. `True`, or options such as `{"max_chars": 1500}`, splits long
+  sections at paragraph breaks, then sentence ends, and starts each chunk's text with its heading path.
 - `include_heading`: start each Document with its heading as a Markdown line (default `True`).
-- `api_key`: for the model modes, a `Secret` (for example `Secret.from_env_var("SECTIONANY_API_KEY")`), so the
-  key is never written into a saved pipeline. Left as `None`, the library reads its own environment variables.
-- `section_kwargs`: other library options, such as `model`, `max_usd` (the per-document cost cap) and
-  `over_budget`.
+- `api_key`: for the model modes, a `Secret` such as `Secret.from_env_var("SECTIONANY_API_KEY")`, so the key is
+  never written into a saved pipeline. With `None`, the library reads its own environment variables.
+- `section_kwargs`: other library options, such as `model`, `max_usd` and `over_budget`.
 
 ### Use the converter on its own
 
@@ -169,7 +157,7 @@ embed each section together with its place in the document, give the embedder
 
 ### Metadata
 
-Metadata is flat (str, int, float or None), so it works with every document store.
+Metadata is flat (str, int, float or None), so any document store accepts it.
 
 | Key | Meaning |
 |---|---|
@@ -180,30 +168,25 @@ Metadata is flat (str, int, float or None), so it works with every document stor
 | `start`, `end` | character range in the library's extracted text |
 | `mode`, `model`, `document_cost_usd` | how the document was sectioned and what the whole document cost |
 
-With `chunk`, each chunk's metadata adds `chunk_index` and has no `start` or `end`.
-
-The full list, and all options, are in the
+With `chunk`, each chunk's metadata also has `chunk_index` and `lead_in`, and no `start` or `end`. All keys and
+options are in the
 [package README](https://github.com/Omniwot/section-anything/tree/main/packages/section-anything-haystack).
 
 ## What is tested
 
-- **Where and on what.** The converter's tests run in [CI](https://github.com/Omniwot/section-anything/blob/main/.github/workflows/ci.yml)
-  on every push to `main` and every pull request, on Python 3.11, in two jobs. One installs the newest `haystack-ai`
-  the package allows (`>=2.20,<4`), so it tests the latest release at the time of each run: 3.6.0 in the run of
-  21 December 2026. The other pins `haystack-ai==2.20.0`, the lowest version allowed. Both print the installed
-  Haystack version in their logs.
-- **Free mode only.** The tests run the converter in `free` mode on small PDFs generated at test time: one Document
-  per section and its metadata, file paths and ByteStreams, sources that are skipped, chunks, `run_async`, a full
-  indexing pipeline with `DocumentWriter` and `InMemoryBM25Retriever`, and saving and loading that pipeline as YAML.
-- **No CI test calls a model.** A guard makes any attempt to create a model client fail. For the model modes, the
-  converter's tests check only the setup: a missing API key, a model with no price and an unknown mode are refused
-  before any call, and a key given as `Secret.from_env_var` is saved in a pipeline only as the variable's name. The
-  library's own CI runs `quick` and `standard` end to end against a fake model, with no network, on Python 3.11 to
-  3.13.
-- **By hand.** The two examples on this page were run as written on 21 December 2026, with
-  `section-anything-haystack` 0.1.1, `section-anything` 0.1.24 and `haystack-ai` 3.6.0 from PyPI, on Python 3.11,
-  in free mode with no API key. Release 0.1.0 of the converter was also tested by hand on `haystack-ai` 2.20.0
-  and 3.5.0.
+Only `free` mode is tested in CI. No test calls a model, so the model modes have no live test.
+
+[CI](https://github.com/Omniwot/section-anything/blob/main/.github/workflows/ci.yml) runs the converter's tests on
+every push to `main` and every pull request, on Python 3.11, with `haystack-ai` 2.20.0 (the lowest version the
+package allows) and with the newest release (3.6.0 on 21 December 2026). The tests build small PDFs on the fly and
+cover sections and metadata, ByteStreams, chunking, `run_async`, an indexing pipeline with
+`InMemoryBM25Retriever`, and saving that pipeline as YAML. For the model modes they only check that a missing key,
+a model with no known price or an unknown mode is refused before any call. The library's own CI runs `quick` and
+`standard` end to end against a fake model.
+
+I ran both examples on this page as written on 21 December 2026 (`section-anything-haystack` 0.1.1,
+`section-anything` 0.1.24, `haystack-ai` 3.6.0, Python 3.11, free mode, no API key). I also tested the converter's
+first release, 0.1.0, by hand on `haystack-ai` 2.20.0 and 3.5.0.
 
 ## License
 
