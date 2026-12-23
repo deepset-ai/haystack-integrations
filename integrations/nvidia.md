@@ -83,10 +83,10 @@ from haystack_integrations.components.embedders.nvidia import NvidiaTextEmbedder
 
 text_to_embed = "I love pizza!"
 
-text_embedder = NvidiaTextEmbedder(model="nvidia/llama-3.2-nv-embedqa-1b-v2")
+text_embedder = NvidiaTextEmbedder(model="nvidia/nemotron-3.5-embed-1b")
 
 print(text_embedder.run(text_to_embed))
-# {'embedding': [-0.02264290489256382, -0.03457780182361603, ...}
+# {'embedding': [...], 'meta': {'usage': {...}}}
 ```
 
 ### NvidiaDocumentEmbedder
@@ -101,9 +101,9 @@ documents = [
     Document(content="Omelet is made with eggs"),
 ]
 
-document_embedder = NvidiaDocumentEmbedder(model="nvidia/llama-3.2-nv-embedqa-1b-v2")
+document_embedder = NvidiaDocumentEmbedder(model="nvidia/nemotron-3.5-embed-1b")
 document_embedder.run(documents=documents)
-# {'documents': [Document(id=..., content: 'Pizza is made with dough and cheese', embedding: vector of size 2048), ...], 'meta': {'usage': {'prompt_tokens': 36, 'total_tokens': 36}}}
+# {'documents': [Document(id=..., content: 'Pizza is made with dough and cheese', embedding: vector of size 2048), ...], 'meta': {'usage': {...}}}
 ```
 
 ### NvidiaChatGenerator
@@ -114,7 +114,7 @@ from haystack.utils import Secret
 from haystack_integrations.components.generators.nvidia import NvidiaChatGenerator
 
 generator = NvidiaChatGenerator(
-    model="meta/llama-3.1-8b-instruct",
+    model="nvidia/nemotron-3.5-lightning-30b-a3b",
     api_key=Secret.from_env_var("NVIDIA_API_KEY"),
 )
 
@@ -158,7 +158,7 @@ from haystack_integrations.components.generators.nvidia import NvidiaChatGenerat
 
 # Connect to a chat NIM running at localhost:8000
 generator = NvidiaChatGenerator(
-    base_url="http://localhost:8000/v1",
+    api_base_url="http://localhost:8000/v1",
     model="meta/llama-3.1-8b-instruct",
 )
 ```
@@ -182,7 +182,7 @@ documents = [
 
 document_store = InMemoryDocumentStore()
 
-document_embedder = NvidiaDocumentEmbedder(model="nvidia/llama-3.2-nv-embedqa-1b-v2")
+document_embedder = NvidiaDocumentEmbedder(model="nvidia/nemotron-3.5-embed-1b")
 writer = DocumentWriter(document_store=document_store)
 
 indexing_pipeline = Pipeline()
@@ -217,10 +217,10 @@ Documents:
 Query: {{query}}
 """
 
-text_embedder = NvidiaTextEmbedder(model="nvidia/llama-3.2-nv-embedqa-1b-v2")
+text_embedder = NvidiaTextEmbedder(model="nvidia/nemotron-3.5-embed-1b")
 retriever = InMemoryEmbeddingRetriever(document_store=document_store)
 prompt_builder = PromptBuilder(template=prompt)
-generator = NvidiaChatGenerator(model="meta/llama-3.1-70b-instruct")
+generator = NvidiaChatGenerator(model="nvidia/nemotron-3.5-lightning-30b-a3b")
 
 rag_pipeline = Pipeline()
 
