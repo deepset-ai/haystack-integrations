@@ -1,0 +1,827 @@
+{
+  "integrations": {
+    "a2a": {
+      "monthly_installs": 318,
+      "pypi": "a2a-haystack"
+    },
+    "adanos": {
+      "monthly_installs": null,
+      "pypi": null
+    },
+    "aicordon-haystack": {
+      "monthly_installs": 105,
+      "pypi": "aicordon-haystack"
+    },
+    "aimlapi": {
+      "monthly_installs": 1055,
+      "pypi": "aimlapi-haystack"
+    },
+    "aisix": {
+      "monthly_installs": null,
+      "pypi": null
+    },
+    "alloydb-documentstore": {
+      "monthly_installs": 642,
+      "pypi": "alloydb-haystack"
+    },
+    "alphai": {
+      "monthly_installs": 88,
+      "pypi": "alphai-haystack"
+    },
+    "amazon-bedrock": {
+      "monthly_installs": 25201,
+      "pypi": "amazon-bedrock-haystack"
+    },
+    "amazon-s3-vectors": {
+      "monthly_installs": 613,
+      "pypi": "amazon-s3-vectors-haystack"
+    },
+    "amazon-sagemaker": {
+      "monthly_installs": 7705,
+      "pypi": "amazon-sagemaker-haystack"
+    },
+    "amazon-textract": {
+      "monthly_installs": 603,
+      "pypi": "amazon-textract-haystack"
+    },
+    "anthropic": {
+      "monthly_installs": 20268,
+      "pypi": "anthropic-haystack"
+    },
+    "apify": {
+      "monthly_installs": 264,
+      "pypi": "apify-haystack"
+    },
+    "arangodb-document-store": {
+      "monthly_installs": 593,
+      "pypi": "arangodb-haystack"
+    },
+    "arcadedb": {
+      "monthly_installs": 669,
+      "pypi": "arcadedb-haystack"
+    },
+    "arize": {
+      "monthly_installs": null,
+      "pypi": "openinference-instrumentation-haystack",
+      "shared_package": true
+    },
+    "arize-phoenix": {
+      "monthly_installs": null,
+      "pypi": "openinference-instrumentation-haystack",
+      "shared_package": true
+    },
+    "asqav": {
+      "monthly_installs": 1415,
+      "pypi": "asqav"
+    },
+    "assemblyai": {
+      "monthly_installs": 84,
+      "pypi": "assemblyai-haystack"
+    },
+    "astradb": {
+      "monthly_installs": 927,
+      "pypi": "astra-haystack"
+    },
+    "azure": {
+      "monthly_installs": null,
+      "pypi": "haystack-ai",
+      "shared_package": true
+    },
+    "azure-ai-search": {
+      "monthly_installs": 1418,
+      "pypi": "azure-ai-search-haystack"
+    },
+    "azure-cosmos-db": {
+      "monthly_installs": null,
+      "pypi": null
+    },
+    "azure-doc-intelligence": {
+      "monthly_installs": 682,
+      "pypi": "azure-doc-intelligence-haystack"
+    },
+    "azure-documentdb": {
+      "monthly_installs": 622,
+      "pypi": "azure-documentdb-haystack"
+    },
+    "azure-form-recognizer": {
+      "monthly_installs": 7478,
+      "pypi": "azure-form-recognizer-haystack"
+    },
+    "brave": {
+      "monthly_installs": 572,
+      "pypi": "brave-haystack"
+    },
+    "bright-data": {
+      "monthly_installs": 24,
+      "pypi": "haystack-brightdata"
+    },
+    "burr": {
+      "monthly_installs": 22975,
+      "pypi": "burr"
+    },
+    "cerebras": {
+      "monthly_installs": null,
+      "pypi": "haystack-ai",
+      "shared_package": true
+    },
+    "chainlit": {
+      "monthly_installs": null,
+      "pypi": "hayhooks",
+      "shared_package": true
+    },
+    "chonkie": {
+      "monthly_installs": 69,
+      "pypi": "chonkie-haystack"
+    },
+    "chroma-documentstore": {
+      "monthly_installs": 29385,
+      "pypi": "chroma-haystack"
+    },
+    "cognee": {
+      "monthly_installs": 85,
+      "pypi": "cognee-haystack"
+    },
+    "cohere": {
+      "monthly_installs": 7299,
+      "pypi": "cohere-haystack"
+    },
+    "comet-api": {
+      "monthly_installs": 742,
+      "pypi": "cometapi-haystack"
+    },
+    "context-ai": {
+      "monthly_installs": 20,
+      "pypi": "context-haystack"
+    },
+    "couchbase-document-store": {
+      "monthly_installs": 53,
+      "pypi": "couchbase-haystack"
+    },
+    "datadog": {
+      "monthly_installs": 553,
+      "pypi": "datadog-haystack"
+    },
+    "ddgs": {
+      "monthly_installs": 9086,
+      "pypi": "ddgs-haystack"
+    },
+    "deepeval": {
+      "monthly_installs": 961,
+      "pypi": "deepeval-haystack"
+    },
+    "deepl": {
+      "monthly_installs": 7437,
+      "pypi": "deepl-haystack"
+    },
+    "dewey-haystack": {
+      "monthly_installs": 13,
+      "pypi": "dewey-haystack"
+    },
+    "docling": {
+      "monthly_installs": 4859,
+      "pypi": "docling-haystack"
+    },
+    "docling-serve": {
+      "monthly_installs": 1636,
+      "pypi": "docling-serve-haystack"
+    },
+    "duckduckgo-api-websearch": {
+      "monthly_installs": 274,
+      "pypi": "duckduckgo-api-haystack"
+    },
+    "dynamodb": {
+      "monthly_installs": 49,
+      "pypi": "dynamodb-haystack"
+    },
+    "e2b": {
+      "monthly_installs": 561,
+      "pypi": "e2b-haystack"
+    },
+    "edenai": {
+      "monthly_installs": 7679,
+      "pypi": "edenai-haystack"
+    },
+    "elasticsearch-document-store": {
+      "monthly_installs": 25923,
+      "pypi": "elasticsearch-haystack"
+    },
+    "elevenlabs": {
+      "monthly_installs": 454,
+      "pypi": "elevenlabs-haystack"
+    },
+    "empiriolabs": {
+      "monthly_installs": null,
+      "pypi": "haystack-ai",
+      "shared_package": true
+    },
+    "exa": {
+      "monthly_installs": 853,
+      "pypi": "exa-haystack"
+    },
+    "faiss": {
+      "monthly_installs": 1704,
+      "pypi": "faiss-haystack"
+    },
+    "falkordb": {
+      "monthly_installs": 644,
+      "pypi": "falkordb-haystack"
+    },
+    "fastembed": {
+      "monthly_installs": 22324,
+      "pypi": "fastembed-haystack"
+    },
+    "fastrag": {
+      "monthly_installs": null,
+      "pypi": null
+    },
+    "featherlessai": {
+      "monthly_installs": null,
+      "pypi": "haystack-ai",
+      "shared_package": true
+    },
+    "firecrawl": {
+      "monthly_installs": 594,
+      "pypi": "firecrawl-haystack"
+    },
+    "flow-judge": {
+      "monthly_installs": 106,
+      "pypi": "flow-judge"
+    },
+    "funasr": {
+      "monthly_installs": 146,
+      "pypi": "funasr-haystack"
+    },
+    "future-agi": {
+      "monthly_installs": 105,
+      "pypi": "traceai-haystack"
+    },
+    "gandr": {
+      "monthly_installs": 31,
+      "pypi": "gandr-haystack"
+    },
+    "github": {
+      "monthly_installs": 7916,
+      "pypi": "github-haystack"
+    },
+    "google-drive": {
+      "monthly_installs": 652,
+      "pypi": "google-drive-haystack"
+    },
+    "google-genai": {
+      "monthly_installs": 12298,
+      "pypi": "google-genai-haystack"
+    },
+    "gotenberg": {
+      "monthly_installs": 539,
+      "pypi": "gotenberg-haystack"
+    },
+    "groq": {
+      "monthly_installs": null,
+      "pypi": "haystack-ai",
+      "shared_package": true
+    },
+    "hanlp": {
+      "monthly_installs": 234,
+      "pypi": "hanlp-haystack"
+    },
+    "hetzner": {
+      "monthly_installs": 556,
+      "pypi": "hetzner-haystack"
+    },
+    "hindsight": {
+      "monthly_installs": 25,
+      "pypi": "hindsight-haystack"
+    },
+    "huggingface": {
+      "monthly_installs": 8603,
+      "pypi": "transformers-haystack"
+    },
+    "huggingface-api": {
+      "monthly_installs": 13691,
+      "pypi": "huggingface-api-haystack"
+    },
+    "ibm-db-document-store": {
+      "monthly_installs": 241,
+      "pypi": "ibm-db-haystack"
+    },
+    "iflytek": {
+      "monthly_installs": 17,
+      "pypi": "iflytek-haystack"
+    },
+    "intersystems-iris-document-store": {
+      "monthly_installs": null,
+      "pypi": null
+    },
+    "isaacus": {
+      "monthly_installs": 20,
+      "pypi": "isaacus-haystack"
+    },
+    "jina": {
+      "monthly_installs": 896,
+      "pypi": "jina-haystack"
+    },
+    "keenable": {
+      "monthly_installs": 175,
+      "pypi": "keenable-haystack"
+    },
+    "kolibri": {
+      "monthly_installs": null,
+      "pypi": "vllm-haystack",
+      "shared_package": true
+    },
+    "kreuzberg": {
+      "monthly_installs": 823,
+      "pypi": "kreuzberg-haystack"
+    },
+    "lancedb": {
+      "monthly_installs": 40,
+      "pypi": "lancedb-haystack"
+    },
+    "langdetect": {
+      "monthly_installs": 720,
+      "pypi": "langdetect-haystack"
+    },
+    "langfuse": {
+      "monthly_installs": 9237,
+      "pypi": "langfuse-haystack"
+    },
+    "langwatch": {
+      "monthly_installs": 468433,
+      "pypi": "langwatch"
+    },
+    "lara": {
+      "monthly_installs": 567,
+      "pypi": "lara-haystack"
+    },
+    "libreoffice-file-converter": {
+      "monthly_installs": 289,
+      "pypi": "libreoffice-haystack"
+    },
+    "linkup": {
+      "monthly_installs": 7367,
+      "pypi": "linkup-haystack"
+    },
+    "litellm": {
+      "monthly_installs": 2772,
+      "pypi": "litellm-haystack"
+    },
+    "livetennisapi": {
+      "monthly_installs": 32,
+      "pypi": "livetennisapi-haystack"
+    },
+    "llama_cpp": {
+      "monthly_installs": 940,
+      "pypi": "llama-cpp-haystack"
+    },
+    "llama_stack": {
+      "monthly_installs": 596,
+      "pypi": "llama-stack-haystack"
+    },
+    "llamafile": {
+      "monthly_installs": null,
+      "pypi": "haystack-ai",
+      "shared_package": true
+    },
+    "llmtech": {
+      "monthly_installs": null,
+      "pypi": "haystack-ai",
+      "shared_package": true
+    },
+    "lmformatenforcer": {
+      "monthly_installs": 2741249,
+      "pypi": "lm-format-enforcer"
+    },
+    "mariadb-documentstore": {
+      "monthly_installs": 170,
+      "pypi": "mariadb-haystack"
+    },
+    "markitdown": {
+      "monthly_installs": 881,
+      "pypi": "markitdown-haystack"
+    },
+    "mastodon-fetcher": {
+      "monthly_installs": 28,
+      "pypi": "mastodon-fetcher-haystack"
+    },
+    "mcp": {
+      "monthly_installs": 25600,
+      "pypi": "mcp-haystack"
+    },
+    "mem0": {
+      "monthly_installs": 553,
+      "pypi": "mem0-haystack"
+    },
+    "meta_llama": {
+      "monthly_installs": 587,
+      "pypi": "meta-llama-haystack"
+    },
+    "microsoft-sharepoint": {
+      "monthly_installs": 7499,
+      "pypi": "microsoft-sharepoint-haystack"
+    },
+    "milvus-document-store": {
+      "monthly_installs": 2289,
+      "pypi": "milvus-haystack"
+    },
+    "minicpm-ocr": {
+      "monthly_installs": 179,
+      "pypi": "minicpm-ocr-haystack"
+    },
+    "mirage": {
+      "monthly_installs": 129,
+      "pypi": "mirage-haystack"
+    },
+    "mistral": {
+      "monthly_installs": 7604,
+      "pypi": "mistral-haystack"
+    },
+    "mixedbread-ai": {
+      "monthly_installs": 70,
+      "pypi": "mixedbread-ai-haystack"
+    },
+    "mlflow": {
+      "monthly_installs": 22754379,
+      "pypi": "mlflow"
+    },
+    "mongodb": {
+      "monthly_installs": 11327,
+      "pypi": "mongodb-atlas-haystack"
+    },
+    "monsterapi": {
+      "monthly_installs": null,
+      "pypi": "haystack-ai",
+      "shared_package": true
+    },
+    "monty": {
+      "monthly_installs": 734,
+      "pypi": "monty-haystack"
+    },
+    "needle": {
+      "monthly_installs": 29,
+      "pypi": "needle-haystack-ai"
+    },
+    "neo4j-document-store": {
+      "monthly_installs": 2662,
+      "pypi": "neo4j-haystack"
+    },
+    "notion-extractor": {
+      "monthly_installs": 43,
+      "pypi": "notion-haystack"
+    },
+    "nvidia": {
+      "monthly_installs": 4766,
+      "pypi": "nvidia-haystack"
+    },
+    "oauth": {
+      "monthly_installs": 718,
+      "pypi": "oauth-haystack"
+    },
+    "ollama": {
+      "monthly_installs": 14238,
+      "pypi": "ollama-haystack"
+    },
+    "opea": {
+      "monthly_installs": 32,
+      "pypi": "haystack-opea"
+    },
+    "openai": {
+      "monthly_installs": null,
+      "pypi": "haystack-ai",
+      "shared_package": true
+    },
+    "openapi": {
+      "monthly_installs": 558,
+      "pypi": "openapi-haystack"
+    },
+    "opendataloader-pdf": {
+      "monthly_installs": 80,
+      "pypi": "opendataloader-pdf-haystack"
+    },
+    "openlit": {
+      "monthly_installs": 323149,
+      "pypi": "openlit"
+    },
+    "openrouter": {
+      "monthly_installs": 6076,
+      "pypi": "openrouter-haystack"
+    },
+    "opensearch-document-store": {
+      "monthly_installs": 29195,
+      "pypi": "opensearch-haystack"
+    },
+    "openstreetmap": {
+      "monthly_installs": 23,
+      "pypi": "osm-integration-haystack"
+    },
+    "opentelemetry": {
+      "monthly_installs": 44617,
+      "pypi": "opentelemetry-haystack"
+    },
+    "openwebui": {
+      "monthly_installs": null,
+      "pypi": "hayhooks",
+      "shared_package": true
+    },
+    "opik": {
+      "monthly_installs": 2325983,
+      "pypi": "opik"
+    },
+    "optimum": {
+      "monthly_installs": 198,
+      "pypi": "optimum-haystack"
+    },
+    "oracle": {
+      "monthly_installs": 7640,
+      "pypi": "oracle-haystack"
+    },
+    "orcarouter": {
+      "monthly_installs": 572,
+      "pypi": "orcarouter-haystack"
+    },
+    "otari": {
+      "monthly_installs": 708,
+      "pypi": "otari-haystack"
+    },
+    "oxidize-pdf": {
+      "monthly_installs": 29,
+      "pypi": "haystack-oxidize-pdf"
+    },
+    "paddleocr": {
+      "monthly_installs": 79,
+      "pypi": "paddleocr-haystack"
+    },
+    "parallel": {
+      "monthly_installs": 543,
+      "pypi": "parallel-haystack"
+    },
+    "perplexity": {
+      "monthly_installs": 668,
+      "pypi": "perplexity-haystack"
+    },
+    "pgvector-documentstore": {
+      "monthly_installs": 41218,
+      "pypi": "pgvector-haystack"
+    },
+    "pinecone-document-store": {
+      "monthly_installs": 8562,
+      "pypi": "pinecone-haystack"
+    },
+    "pixeltable": {
+      "monthly_installs": 30,
+      "pypi": "haystack-pixeltable"
+    },
+    "praisonai": {
+      "monthly_installs": 25,
+      "pypi": "haystack-praisonai"
+    },
+    "presidio": {
+      "monthly_installs": 813,
+      "pypi": "presidio-haystack"
+    },
+    "prior-labs": {
+      "monthly_installs": null,
+      "pypi": "mcp-haystack",
+      "shared_package": true
+    },
+    "privatemode": {
+      "monthly_installs": null,
+      "pypi": "haystack-ai",
+      "shared_package": true
+    },
+    "pyversity": {
+      "monthly_installs": 569,
+      "pypi": "pyversity-haystack"
+    },
+    "qdrant-document-store": {
+      "monthly_installs": 54257,
+      "pypi": "qdrant-haystack"
+    },
+    "ragas": {
+      "monthly_installs": 10268,
+      "pypi": "ragas-haystack"
+    },
+    "ray": {
+      "monthly_installs": 24,
+      "pypi": "ray-haystack"
+    },
+    "respan": {
+      "monthly_installs": 26,
+      "pypi": "respan-instrumentation-haystack"
+    },
+    "rhesis": {
+      "monthly_installs": 538,
+      "pypi": "rhesis-haystack"
+    },
+    "rubric-protocol": {
+      "monthly_installs": 219,
+      "pypi": "autogen-rubric"
+    },
+    "salesforce-npsp": {
+      "monthly_installs": 29,
+      "pypi": "haystack-salesforce-npsp"
+    },
+    "sambanova": {
+      "monthly_installs": null,
+      "pypi": "haystack-ai",
+      "shared_package": true
+    },
+    "scavio": {
+      "monthly_installs": 151,
+      "pypi": "scavio-haystack"
+    },
+    "schemagate": {
+      "monthly_installs": 4315,
+      "pypi": "schemagate"
+    },
+    "scrapedo": {
+      "monthly_installs": 44,
+      "pypi": "scrapedo-haystack"
+    },
+    "scrapeunblocker": {
+      "monthly_installs": 255,
+      "pypi": "scrapeunblocker-haystack"
+    },
+    "searchapi": {
+      "monthly_installs": 708,
+      "pypi": "searchapi-haystack"
+    },
+    "sentence-transformers": {
+      "monthly_installs": 11005,
+      "pypi": "sentence-transformers-haystack"
+    },
+    "serperdev": {
+      "monthly_installs": 7622,
+      "pypi": "serperdev-haystack"
+    },
+    "serpex": {
+      "monthly_installs": 73,
+      "pypi": "serpex-haystack"
+    },
+    "singlestore": {
+      "monthly_installs": 32,
+      "pypi": "singlestore-haystack"
+    },
+    "snowflake": {
+      "monthly_installs": 7587,
+      "pypi": "snowflake-haystack"
+    },
+    "solr": {
+      "monthly_installs": 788,
+      "pypi": "solr-haystack"
+    },
+    "soofi": {
+      "monthly_installs": null,
+      "pypi": "ollama-haystack",
+      "shared_package": true
+    },
+    "spacy": {
+      "monthly_installs": 539,
+      "pypi": "spacy-haystack"
+    },
+    "sqlalchemy": {
+      "monthly_installs": 669,
+      "pypi": "sqlalchemy-haystack"
+    },
+    "stackit": {
+      "monthly_installs": 586,
+      "pypi": "stackit-haystack"
+    },
+    "supabase": {
+      "monthly_installs": 646,
+      "pypi": "supabase-haystack"
+    },
+    "superlinked": {
+      "monthly_installs": 1175,
+      "pypi": "sie-haystack"
+    },
+    "synap": {
+      "monthly_installs": 89,
+      "pypi": "maximem-synap-haystack"
+    },
+    "tavily": {
+      "monthly_installs": 1191,
+      "pypi": "tavily-haystack"
+    },
+    "tealtiger": {
+      "monthly_installs": 34,
+      "pypi": "tealtiger-haystack"
+    },
+    "tendem": {
+      "monthly_installs": null,
+      "pypi": "mcp-haystack",
+      "shared_package": true
+    },
+    "thunderbolt": {
+      "monthly_installs": null,
+      "pypi": null
+    },
+    "tika": {
+      "monthly_installs": 570,
+      "pypi": "tika-haystack"
+    },
+    "titanml-takeoff": {
+      "monthly_installs": 17,
+      "pypi": "takeoff-haystack"
+    },
+    "togetherai": {
+      "monthly_installs": 7526,
+      "pypi": "togetherai-haystack"
+    },
+    "tonic-textual": {
+      "monthly_installs": 21,
+      "pypi": "textual-haystack"
+    },
+    "topk": {
+      "monthly_installs": 16,
+      "pypi": "topk-haystack"
+    },
+    "traceloop": {
+      "monthly_installs": 2774854,
+      "pypi": "traceloop-sdk"
+    },
+    "trafilatura": {
+      "monthly_installs": 19060657,
+      "pypi": "trafilatura"
+    },
+    "transform-mcp": {
+      "monthly_installs": null,
+      "pypi": "mcp-haystack",
+      "shared_package": true
+    },
+    "trustedtokens": {
+      "monthly_installs": null,
+      "pypi": "haystack-ai",
+      "shared_package": true
+    },
+    "twelvelabs": {
+      "monthly_installs": 43,
+      "pypi": "twelvelabs-haystack"
+    },
+    "typesafe": {
+      "monthly_installs": 577,
+      "pypi": "typesafe-haystack"
+    },
+    "unirate": {
+      "monthly_installs": 22,
+      "pypi": "haystack-unirate"
+    },
+    "unstructured-file-converter": {
+      "monthly_installs": 1249,
+      "pypi": "unstructured-fileconverter-haystack"
+    },
+    "upstash": {
+      "monthly_installs": 28,
+      "pypi": "upstash-haystack"
+    },
+    "valkey": {
+      "monthly_installs": 891,
+      "pypi": "valkey-haystack"
+    },
+    "valyu": {
+      "monthly_installs": 26,
+      "pypi": "valyu-search-haystack"
+    },
+    "vespa": {
+      "monthly_installs": 921,
+      "pypi": "vespa-haystack"
+    },
+    "vllm": {
+      "monthly_installs": 5001,
+      "pypi": "vllm-haystack"
+    },
+    "voyage": {
+      "monthly_installs": 2428,
+      "pypi": "voyage-embedders-haystack"
+    },
+    "watsonx": {
+      "monthly_installs": 472,
+      "pypi": "watsonx-haystack"
+    },
+    "weaviate-document-store": {
+      "monthly_installs": 8847,
+      "pypi": "weaviate-haystack"
+    },
+    "webrouter": {
+      "monthly_installs": 443,
+      "pypi": "webrouter-haystack"
+    },
+    "weights-and-bias-tracer": {
+      "monthly_installs": 582,
+      "pypi": "weave-haystack"
+    },
+    "whisper": {
+      "monthly_installs": 7949,
+      "pypi": "whisper-haystack"
+    },
+    "xquik": {
+      "monthly_installs": 82,
+      "pypi": "xquik-haystack"
+    },
+    "youcom": {
+      "monthly_installs": 551,
+      "pypi": "youcom-haystack"
+    }
+  },
+  "source": "pypistats.org, downloads over the last month (includes mirrors and CI)",
+  "updated": "2026-12-22"
+}
